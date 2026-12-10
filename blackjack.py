@@ -88,7 +88,7 @@ def lols(money):
         print("You won!")
         money += gamble
         print(f"You have {money} dollars left.")
-    elif dealval < totval:
+    elif dealval < totval <= 21:
         print("You won!")
         money += gamble
         print(f"You have {money} dollars left.")
