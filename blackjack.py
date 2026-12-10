@@ -80,8 +80,12 @@ def lols(money):
 
     time.sleep(0.75)
 
-    if 21 > dealval > totval:
+    if totval > 21:
         print("Dealer wins!")
+        money -= gamble
+        print(f"You have {money} dollars left.")
+    elif 21 > dealval > totval:
+        print("You went over 21!")
         money -= gamble
         print(f"You have {money} dollars left.")
     elif 21 < dealval > totval:
@@ -91,10 +95,6 @@ def lols(money):
     elif dealval < totval <= 21:
         print("You won!")
         money += gamble
-        print(f"You have {money} dollars left.")
-    elif totval > 21:
-        print("You went over 21!")
-        money -= gamble
         print(f"You have {money} dollars left.")
     return money
 
