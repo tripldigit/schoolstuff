@@ -93,7 +93,7 @@ def lols(money):
         money += gamble
         print(f"You have {money} dollars left.")
     elif totval > 21:
-        print("You went over 21!"
+        print("You went over 21!")
         money -= gamble
         print(f"You have {money} dollars left.")
     return money
