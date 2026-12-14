@@ -10,7 +10,7 @@ import random
 import math
 
 
-def lols(money):
+def lols(money, win):
     start = 0
     cards = ["Ace", 2, 3, 4, 5, 6, 7, 8, 9, 10, "Jack", "Queen", "King"]
     val = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]
@@ -20,7 +20,7 @@ def lols(money):
     dealval = 0
     print(f"You have {money} dollars left.")
     time.sleep(0.5)
-    gamble = int(input("How much would you like to gamble?\n"))
+    gamble = float(input("How much would you like to gamble?\n"))
     if gamble > money:
         print("Going all in!")
         gamble = money
@@ -82,30 +82,33 @@ def lols(money):
 
     if totval > 21:
         print("You went over 21!")
-        money -= gamble
+        money -= gamble/2
         print(f"You have {money} dollars left.")
     elif 21 >= dealval > totval:
         print("Dealer wins!")
-        money -= gamble
+        money -= gamble/2
         print(f"You have {money} dollars left.")
     elif 21 < dealval > totval:
         print("You won!")
-        money += gamble
+        win += 1
+        money += gamble * (win/1.25)
         print(f"You have {money} dollars left.")
     elif dealval < totval <= 21:
         print("You won!")
-        money += gamble
+        win += 1
+        money += gamble * (win/1.25)
         print(f"You have {money} dollars left.")
-    return money
+    return money, win
 
 
 
 def main():
     mon = 10
+    wins = 0
     print("You are playing Blackjack.")
     running = "y"
     while running == "y":
-        mon = lols(mon)
+        mon,wins = lols(mon, wins)
         running = input("Play again? (y/N)\n")
 
 if __name__ == "__main__":
